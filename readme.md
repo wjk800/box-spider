@@ -36,10 +36,13 @@ box系列爬虫项目
 2. 初始化数据库
 - mongoDB脚本：doc/mongoDB.sql
 - MySQL脚本：doc/stock.sql
+- 如果本地没有数据库环境，可以使用根目录的 docker-compose.yml 一键启动 MongoDB 与 MySQL，详细步骤见 doc/environment-setup.md。
 
 ## 2.2 启动程序
 1. 执行 src/test/java/com/aposs/box/spider/domain/stock/StockTest.java 的 runStockInfoSpiderTest 方法，即可爬取A股所有股票清单
-2. 从com.aposs.box.spider.BoxSpiderApplication类启动项目，即可启动服务定时爬取A股行情
+2. 从 com.aposs.box.spider.BoxSpiderApplication 类启动项目，即可启动服务定时爬取A股行情，常见方式：
+   - 直接在 IDE 中运行该类的 main 方法（推荐使用 `dev` 配置文件）。
+   - 命令行执行 `mvn -Dspring-boot.run.profiles=dev spring-boot:run`，会以开发配置启动定时任务。
 
 ## 2.3 爬取股票数据说明
 ### 2.3.1 初始化 tbl_stock_info 表
